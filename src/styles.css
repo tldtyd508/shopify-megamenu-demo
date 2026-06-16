@@ -1,0 +1,23 @@
+body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #191f2a; }
+.site-header { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 160px 1fr auto; align-items: center; gap: 24px; padding: 18px 32px; background: rgba(255,255,255,.88); border-bottom: 1px solid transparent; backdrop-filter: blur(12px); transition: all .2s ease; }
+.site-header.compact { padding-block: 10px; border-bottom-color: #e2e6ec; }
+.logo { color: #111827; text-decoration: none; font-weight: 900; letter-spacing: .08em; }
+.desktop-nav { display: flex; align-items: center; gap: 24px; }
+.desktop-nav a, .nav-trigger, .mobile-toggle { border: 0; background: transparent; color: inherit; font: inherit; text-decoration: none; cursor: pointer; }
+.mega-menu { position: absolute; left: 0; right: 0; top: 100%; display: none; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 28px 32px; background: white; border-bottom: 1px solid #e2e6ec; box-shadow: 0 16px 36px rgba(15,23,42,.08); }
+.site-header:has(.nav-trigger:hover) .mega-menu, .mega-menu:hover { display: grid; }
+.mega-menu section { display: grid; gap: 10px; }
+.mega-menu a { color: #4f5d6d; text-decoration: none; }
+.mobile-toggle { display: none; padding: 8px 12px; border: 1px solid #ccd4df; border-radius: 6px; }
+.hero { min-height: 72vh; display: grid; place-items: center; background: #eef2f5; }
+.hero h1 { font-size: 48px; max-width: 720px; text-align: center; }
+.content { min-height: 70vh; padding: 60px 32px; }
+@media (max-width: 760px) {
+  .site-header { grid-template-columns: 1fr auto; }
+  .desktop-nav { display: none; }
+  .mobile-toggle { display: inline-flex; }
+  .mega-menu { position: static; grid-column: 1 / -1; grid-template-columns: 1fr; padding: 18px 0 0; box-shadow: none; border: 0; }
+  .site-header.mobile-open .mega-menu { display: grid; }
+  .hero h1 { font-size: 34px; }
+}
+
